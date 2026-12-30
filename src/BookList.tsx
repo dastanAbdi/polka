@@ -16,7 +16,10 @@ export function BookList({ books, query, onSearch }: Props) {
         value={query} onChange={e => onSearch(e.target.value)} />
     </div>
     {!visible.length && <div className="empty"><BookOpen size={32} />
-      {books.length ? 'Ничего не найдено' : 'На полке пока пусто'}</div>}
+      {books.length
+        ? 'Книги не найдены. Проверьте написание или введите часть названия.'
+        : 'На полке пока пусто'}
+    </div>}
     <ul>{visible.map(book => <li key={book.id}>
       <div className={'cover c' + (book.id % 4)} aria-hidden="true">{book.title[0]}</div>
       <div><strong>{book.title}</strong>{book.author || 'Автор не указан'}</div>
